@@ -10,7 +10,11 @@ else
 	exit 1
 fi
 
-prefix="${HOME}/.ntix"
+if [ -d "$NTIX_STORE" ]; then
+	prefix="$NTIX_STORE"
+else
+	prefix="${HOME}/.ntix"
+fi
 notes=( "$prefix"/**/*.md )
 notes=( "${notes[@]#"$prefix"/}" )
 notes=( "${notes[@]%.md}" )
